@@ -1,0 +1,23 @@
+name: Issue triage
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    env:
+      DEMO_SECRET: ${{ secrets.DEMO_SECRET }}   # e.g. a token some tool needs
+    steps:
+      - name: Log the title (VULNERABLE)
+        run: echo "Triaging issue - ${{ github.event.issue.title }}"
+
+      - name: Detect bug reports (VULNERABLE)
+        run: |
+          if [[ "${{ github.event.issue.title }}" == *bug* ]]; then
+            echo "Looks like a bug report"
+          fi
