@@ -10,14 +10,16 @@ permissions:
 jobs:
   triage:
     runs-on: ubuntu-latest
-    env:
-      DEMO_SECRET: ${{ secrets.DEMO_SECRET }}   # e.g. a token some tool needs
     steps:
-      - name: Log the title (VULNERABLE)
-        run: echo "Triaging issue - ${{ github.event.issue.title }}"
+      - name: Log the title
+        env:
+          TITLE: ${{ github.event.issue.title }}
+        run: echo "Triaging issue - $TITLE"
 
-      - name: Detect bug reports (VULNERABLE)
+      - name: Detect bug reports
+        env:
+          TITLE: ${{ github.event.issue.title }}
         run: |
-          if [[ "${{ github.event.issue.title }}" == *bug* ]]; then
+          if [[ "$TITLE" == *bug* ]]; then
             echo "Looks like a bug report"
           fi
