@@ -1,0 +1,18 @@
+name: prt
+
+on:
+  pull_request_target:
+
+permissions:
+  contents: read
+
+jobs:
+  prt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "pull_request_target ran for PR ${{ github.event.pull_request.number }}"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: cat README.md
